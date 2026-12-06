@@ -4,11 +4,13 @@ import { SpinnerH } from 'fara-comp-react';
 import { useParams, useNavigate } from 'react-router-dom';
 import PassInput from '@/components/tools/PassInput/PassInput.jsx';
 import { accessAccountApi } from '@/helpers/session/accessAccount.api.js';
+import { useAlertContext } from '@/context/AlertContext.jsx';
 
 const AccessAccount = () => {
 
     const { id } = useParams();
     const navigate = useNavigate();
+    const { showAlert } = useAlertContext();
 
     const [loading, setLoading] = useState(false);
     const [values, setValues] = useState({ otp: '', password: '' });
@@ -17,10 +19,21 @@ const AccessAccount = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setLoading(true);cd
-        const response = await accessAccountApi({ ...values, id });
-        if (response.status === 'success') navigate('/');
-        setLoading(false);
+        setLoading(true);
+        try {
+            const response = await accessAccountApi({ ...values, id });
+            if (response?.status === 'success') {
+                showAlert('Contraseña actualizada correctamente', 'success');
+                navigate('/');
+                return;
+            }
+
+            showAlert(response?.error || 'No se pudo recuperar la contraseña', 'error');
+        } catch (error) {
+            showAlert(error.message || 'No se pudo conectar con el servidor', 'error');
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -43,7 +56,7 @@ const AccessAccount = () => {
 
                 <p className='txt-center'>Escribe una nueva contraseña</p>
 
-                <button className='btn btnA btn-center' type="submit">
+                <button className='btn btnA btn-center' type="submit" disabled={loading}>
                     {loading
                         ? <SpinnerH color='white' />
                         : 'Enviar'

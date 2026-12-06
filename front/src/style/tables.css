@@ -18,6 +18,7 @@ th {
     color: #ecf0f1;
     text-transform: uppercase;
     font-weight: 600;
+    font-size: 12px;
 }
 
 tr:nth-child(even) {

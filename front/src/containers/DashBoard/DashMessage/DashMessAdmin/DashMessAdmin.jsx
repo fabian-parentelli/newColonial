@@ -1,43 +1,23 @@
-import { Modal } from 'fara-comp-react';
-import DmaNotices from './modals/DmaNotices.jsx';
 import DashMessFilter from "./DashMessFilter.jsx";
-import { useState, useRef, useEffect } from "react";
-import DmaNoticesTable from "./comps/DmaNoticesTable.jsx";
-import { useAlertContext } from '@/context/AlertContext.jsx';
-import { getNoticesApi } from '@/helpers/notice/getNotices.api.js';
+import { useState } from "react";
+import DmaNoticesSection from './DmaNoticesSection.jsx';
+import DmaWhatsApp from './DmaWhatsApp.jsx';
 
 const DashMessAdmin = ({ user }) => {
 
-    const pref = useRef();
-    const { showAlert } = useAlertContext();
     const [view, setView] = useState('not');
-    const [notices, setNotices] = useState({ docs: [] });
+    const [area, setArea] = useState('');
     const [modal, setModal] = useState({ open: false, data: null, type: null });
 
-    useEffect(() => {
-        const fetchData = async () => {
-            const response = await getNoticesApi({});
-            if (response.status === 'success') setNotices(response.result);
-            else showAlert(response.error, 'error');
-        }; fetchData();
-    }, []);
-
-    const handleView = () => setView(view === 'not' ? 'mes' : 'not');
+    const handleView = nextView => setView(nextView);
 
     return (
         <div className="flex-col">
-            <DashMessFilter view={view} handleView={handleView} setModal={setModal} pref={pref} />
-
+            <DashMessFilter view={view} handleView={handleView} setModal={setModal} area={area} setArea={setArea} />
             {view === 'not'
-                ? <DmaNoticesTable notices={notices?.docs} setModal={setModal} />
-                : 'Mensajes'
+                ? <DmaNoticesSection modal={modal} setModal={setModal} />
+                : <DmaWhatsApp area={area} />
             }
-
-            <Modal open={modal.open} onClose={() => null}>
-                {modal.type === 'not' &&
-                    <DmaNotices data={modal.data} setNotices={setNotices} setModal={setModal} />
-                }
-            </Modal>
         </div>
     );
 };

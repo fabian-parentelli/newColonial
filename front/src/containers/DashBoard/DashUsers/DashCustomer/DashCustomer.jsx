@@ -7,7 +7,7 @@ import { useAlertContext } from '@/context/AlertContext.jsx';
 import UserComp from '@/components/users/UserComp/UserComp.jsx';
 import { getCustomersApi } from '@/helpers/customer/getCustomers.api.js';
 
-const DashCustomer = ({ user }) => {
+const DashCustomer = () => {
 
     const pref = useRef();
     const { showAlert } = useAlertContext();
@@ -22,14 +22,14 @@ const DashCustomer = ({ user }) => {
             if (response.status === 'success') setCustomers(response.result);
             else showAlert(response.error, 'error');
         }; fetchData();
-    }, [query]);
+    }, [query, showAlert]);
 
     return (
         <div className="flex-col">
             <DashCustFilter query={query} setQuery={setQuery} pref={pref} setModal={setModal} />
 
             <section className='bgdash'>
-                <DashCustTable customers={customers?.docs} pref={pref} setModal={setModal} />
+                <DashCustTable customers={customers?.docs} setModal={setModal} setCustomers={setCustomers} pref={pref} />
             </section>
 
             <Pager docs={customers} setQuery={setQuery} />

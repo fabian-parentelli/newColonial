@@ -23,7 +23,7 @@ const CartItems = () => {
             <tbody>
                 {cart && cart.length > 0 && cart.map(car => (
                     <tr key={car._id}>
-                        <td style={{ userSelect: 'none' }}><ImgHover img={car.product.img} border={false} /></td>
+                        <td style={{ userSelect: 'none' }}><ImgHover img={car?.product?.img} border={false} /></td>
                         <td style={{ userSelect: 'none' }}>
                             <p className="pcolorA">{car.product.name}</p>
                             <p className="pcolorA">{car.product.brand}</p>

@@ -83,6 +83,7 @@ import ArrowRightIcon from './Paths/ArrowRightIcon';
 import ArrowLeftIcon from './Paths/ArrowLeftIcon';
 import IcoIcons from './Paths/IcoIcons';
 import ChefIcon from './Paths/ChefIcon';
+import PencilIcon from './Paths/PencilIcon';
 
 const Icons = ({ color = '#2C5469', size = '30px', onClick, backCol = 'none', bold = 2, type = 'app', hover = false }) => {
 
@@ -146,6 +147,7 @@ const Icons = ({ color = '#2C5469', size = '30px', onClick, backCol = 'none', bo
             {type === 'scan' && <ScanIcon />}
             {type === 'print' && <PrintIcon />}
             {type === 'setting' && <SettingIcon />}
+            {type === 'pencil' && <PencilIcon />}
             {type === 'activity' && <ActivityIcon />}
             {type === 'menu' && <MenuIcon />}
             {type === 'bookUser' && <BookUserIcon />}
