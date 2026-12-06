@@ -11,6 +11,16 @@ const postCustomer = async (req, res) => {
     };
 };
 
+const putCustomer = async (req, res) => {
+    try {
+        const result = await service.putCustomer(req.params.id, { ...req.body });
+        if (result) return res.sendSuccess(result);
+    } catch (error) {
+        if (error instanceof ErrorCustom) return res.sendClientError(error.message);
+        res.sendServerError(error.message);
+    };
+};
+
 const getCustomers = async (req, res) => {
     try {
         const result = await service.getCustomers({ ...req.query });
@@ -21,4 +31,14 @@ const getCustomers = async (req, res) => {
     };
 };
 
-export { postCustomer, getCustomers };
+const deleteCustomer = async (req, res) => {
+    try {
+        const result = await service.deleteCustomer(req.params.id);
+        if (result) return res.sendSuccess(result);
+    } catch (error) {
+        if (error instanceof ErrorCustom) return res.sendClientError(error.message);
+        res.sendServerError(error.message);
+    };
+};
+
+export { postCustomer, putCustomer, getCustomers, deleteCustomer };

@@ -1,7 +1,8 @@
 import { isValidEmail, isValidObjectId, normalize } from "../validations.val.js";
 import { ErrorCustom } from "../../utils/custom-exceptions.utils.js";
 
-const ALLOWED_KEYS = ['name', 'uid', 'email', 'phone', 'area', 'address', 'observation', 'sale', 'delivery'];
+const ALLOWED_KEYS = ['name', 'uid', 'email', 'phone', 'area', 'address', 'observation', 'sale', 'delivery', 'active'];
+const VALID_ZONES = ['1', '2', '3', '4', '5', '6', '7', '8'];
 
 const postCustomer = (body) => {
 
@@ -11,7 +12,7 @@ const postCustomer = (body) => {
         throw new ErrorCustom(`Propiedades no permitidas: ${invalidKeys.join(', ')}`);
     };
 
-    const { name, uid, email, phone, area, address, observation, sale, delivery } = body;
+    const { name, uid, email, phone, area, address, observation, sale, delivery, active } = body;
 
     if (!name || typeof name !== 'string') {
         throw new ErrorCustom("El nombre es requerido.");
@@ -35,8 +36,8 @@ const postCustomer = (body) => {
         throw new ErrorCustom("El teléfono no es válido.");
     };
 
-    if (area && typeof area !== 'string') {
-        throw new ErrorCustom("El área no es válida.");
+    if (area && (typeof area !== 'string' || !VALID_ZONES.includes(area.trim()))) {
+        throw new ErrorCustom("La zona debe ser un número del 1 al 8.");
     };
 
     if (address && typeof address !== 'string') {
@@ -61,6 +62,10 @@ const postCustomer = (body) => {
         throw new ErrorCustom("Todos los elementos de delivery deben ser strings.");
     };
 
+    if (active !== undefined && typeof active !== 'boolean') {
+        throw new ErrorCustom("El estado activo no es válido.");
+    };
+
     const customer = { name: nameNorm };
 
     if (uid) customer.uid = uid;
@@ -71,6 +76,7 @@ const postCustomer = (body) => {
     if (observation) customer.observation = observation.trim();
     if (Array.isArray(sale)) customer.sale = sale;
     if (Array.isArray(delivery)) customer.delivery = delivery;
+    if (active !== undefined) customer.active = active;
 
     return customer;
 };

@@ -9,6 +9,7 @@ import OrderRepository from './order.repositories.js';
 import MessageRepository from './message.repositories.js';
 import CustomerRepository from './customer.repositories.js';
 import NoticeRepository from './notice.repositories.js';
+import WhatsAppDailyRepository from './whatsapp.daily.repositories.js';
 
 export const userRepository = new UserRepository();
 export const activityRepository = new ActivityRepository();
@@ -21,3 +22,4 @@ export const orderRepository = new OrderRepository();
 export const messageRepository = new MessageRepository();
 export const customerRepository = new CustomerRepository();
 export const noticeRepository = new NoticeRepository();
+export const whatsappDailyRepository = new WhatsAppDailyRepository();

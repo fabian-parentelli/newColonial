@@ -22,7 +22,10 @@ const getCustomers = (query) => {
     if (uid) filter.uid = uid;
 
     if (area && typeof area === 'string') {
-        filter.area = { $regex: normalize(area), $options: 'i' };
+        if (!['1', '2', '3', '4', '5', '6', '7', '8'].includes(area.trim())) {
+            throw new ErrorCustom("La zona debe ser un número del 1 al 8.");
+        }
+        filter.area = area.trim();
     };
 
     if (active !== undefined) {

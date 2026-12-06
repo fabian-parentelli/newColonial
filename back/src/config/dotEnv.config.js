@@ -14,6 +14,12 @@ export default {
     jwtPrivateKey: process.env.JWTPRIVATEKEY,
     jwtPrivateRefresh: process.env.PRIVATEKEYREFRESH,
 
+    // WhatsApp Web
+    whatsappSessionPath: process.env.WHATSAPP_SESSION_PATH || './.wwebjs_auth',
+    whatsappAudioPath: process.env.WHATSAPP_AUDIO_PATH,
+    whatsappAudioUrl: process.env.WHATSAPP_AUDIO_URL,
+    whatsappAlertEmail: process.env.WHATSAPP_ALERT_EMAIL,
+
     // Cloudinary
     cloudName: process.env.CLOUDNAME,
     apiKey: process.env.APIKEY,

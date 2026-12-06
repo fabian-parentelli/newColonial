@@ -5,10 +5,11 @@ import mongoDB from './dao/mongo.js';
 import cors from 'cors';
 import env from './config/dotEnv.config.js';
 import cookieParser from 'cookie-parser';
+import './services/whatsapp.daily.service.js';
 
 import {
     userRouter, configRouter, avatarRouter, productRouter, publicityRouter, 
-    orderRouter, messageRouter, sessionRouter, testRouter, customerRouter, noticeRouter
+    orderRouter, messageRouter, sessionRouter, testRouter, customerRouter, noticeRouter, whatsappRouter
 } from './routes/index.router.js';
 
 const app = express();
@@ -18,7 +19,6 @@ app.use(cors({ origin: env.frontUrl, credentials: true }));
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
 initializePassport();
 app.use(passport.initialize());
 
@@ -34,5 +34,6 @@ app.use('/api/message', messageRouter);
 app.use('/api/test', testRouter);
 app.use('/api/customer', customerRouter);
 app.use('/api/notice', noticeRouter);
+app.use('/api/whatsapp', whatsappRouter);
 
 app.listen(env.port, () => console.log('Server conected'));

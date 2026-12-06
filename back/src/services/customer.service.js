@@ -11,6 +11,22 @@ const postCustomer = async (body, user) => {
     return { status: 'success', result };
 };
 
+const putCustomer = async (id, body) => {
+    const customerBody = Object.fromEntries(
+        Object.entries(body).filter(([key]) => !['_id', '__v', 'id'].includes(key)),
+    );
+    const customer = validation.postCustomer(customerBody);
+    const result = await customerRepository.update({ _id: id, ...customer });
+    if (!result) throw new ErrorCustom('Error al editar el cliente');
+    return { status: 'success', result };
+};
+
+const deleteCustomer = async id => {
+    const result = await customerRepository.delete(id);
+    if (!result) throw new ErrorCustom('El cliente no existe');
+    return { status: 'success', result };
+};
+
 const getCustomers = async (query) => {
     const { filter, page } = validation.getCustomers(query);
     const result = await customerRepository.getCustomers(filter, page);
@@ -18,4 +34,4 @@ const getCustomers = async (query) => {
     return { status: 'success', result };
 };
 
-export { postCustomer, getCustomers };
+export { postCustomer, putCustomer, getCustomers, deleteCustomer };

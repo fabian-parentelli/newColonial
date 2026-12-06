@@ -17,9 +17,13 @@ export default class CustomerRepository {
         return result;
     };
 
+    getForSaleDay = async day => customerManager.getForSaleDay(day);
+
     update = async (customer) => {
         const result = await customerManager.update(customer);
         return result;
     };
+
+    delete = async id => customerManager.delete(id);
 
 };
